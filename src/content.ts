@@ -26,7 +26,7 @@ export interface ContactLink {
 export const profile = {
   firstName: 'Ephraim',
   lastName: 'Borseta',
-  eyebrow: 'PLAYER 1 · DAKAR, SÉNÉGAL',
+  eyebrow: 'PLAYER 1 · READY',
   subtitle: 'Développeur back-end Java · Spring Boot, Jakarta EE',
   summary:
     "Étudiant en Master 2 Génie logiciel, développeur back-end Java (Spring Boot, Jakarta EE). J'ai mené des projets académiques, personnels et en équipe : API REST, intégration d'IA, sécurité, Docker et intégration continue.",
