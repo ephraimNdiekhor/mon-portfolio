@@ -126,8 +126,8 @@ export const sideQuests = {
     {
       title: 'AFI — Assistant Financier Intelligent',
       badge: 'CO-OP',
-      description: 'Développeur front-end sur une API Spring Boot, travail en sprints au sein de plusieurs équipes.',
-      stack: ['Front-end', 'Spring Boot', 'méthode agile'],
+      description: 'Développeur front-end sur une API TypeScript / Express, travail en sprints au sein de plusieurs équipes.',
+      stack: ['Front-end', 'TypeScript', 'Express', 'méthode agile'],
     },
   ] satisfies Project[],
 };
