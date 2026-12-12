@@ -30,7 +30,7 @@ export const profile = {
   subtitle: 'Développeur back-end Java · Spring Boot, Jakarta EE',
   summary:
     "Étudiant en Master 2 Génie logiciel, développeur back-end Java (Spring Boot, Jakarta EE). J'ai mené des projets académiques, personnels et en équipe : API REST, intégration d'IA, sécurité, Docker et intégration continue.",
-  github: 'https://github.com/epraimNdiekhorISI',
+  github: 'https://github.com/ephraimNdiekhor',
   email: 'borsetaephraim@gmail.com',
   photo,
   cv: './CV-Ephraim-Borseta.pdf',
@@ -139,7 +139,7 @@ export const contact = {
   links: [
     { label: 'E-mail', value: 'borsetaephraim@gmail.com', href: 'mailto:borsetaephraim@gmail.com' },
     { label: 'LinkedIn', value: 'ephraïm-borseta ↗', href: 'https://linkedin.com/in/ephraïm-borseta-328118293' },
-    { label: 'GitHub', value: 'epraimNdiekhorISI ↗', href: 'https://github.com/epraimNdiekhorISI' },
+    { label: 'GitHub', value: 'ephraimNdiekhor ↗', href: 'https://github.com/ephraimNdiekhor' },
   ] satisfies ContactLink[],
   cta: 'INSERT COIN ▶',
   languages: 'Français (courant) · Anglais (intermédiaire)',
