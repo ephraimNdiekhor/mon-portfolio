@@ -130,9 +130,17 @@ main { position: relative; z-index: 3; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
+  /* Bande du haut réservée au personnage, le contenu défile en dessous. */
+  main { position: fixed; left: 0; right: 0; top: 38vh; bottom: 0; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(transparent 0, #000 28px);
+    mask-image: linear-gradient(transparent 0, #000 28px); }
+  .hero { min-height: 0; padding: 28px 20px 40px; }
+  .lvl { min-height: 100% !important; }
+  .contact-section { padding-bottom: 110px !important; }
   .hud-hearts { display: none; }
   .hud-name { display: none; }
-  .lvl, .lvl.right { justify-content: center; padding: 80px 20px; padding-right: 40px; }
+  .lvl, .lvl.right { justify-content: center; padding: 40px 36px 40px 16px; }
   .card { padding: 22px; }
   .skill-row { grid-template-columns: 1fr; gap: 6px; }
 }

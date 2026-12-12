@@ -234,7 +234,7 @@ export class ArcadeWorld {
     // --- Boucle
     let cur = opts.getTarget(), v = 0, phase = 0, yaw = 0.5, yawV = 0, last = performance.now(), first = true;
     let celebT = 9, celebLvl = Math.round(cur), blinkT = 2, zoomS = 1;
-    let lastLvl = -1, lastPct = -1, viewOff = 0, first2 = true;
+    let lastLvl = -1, lastPct = -1, viewOff = 0, viewOffY = 0, first2 = true;
     const heroHead = new THREE.Vector3();
     const camPos = new THREE.Vector3(), look = new THREE.Vector3(), off = new THREE.Vector3();
     const desired = new THREE.Vector3(), lk = new THREE.Vector3(), pos = new THREE.Vector3(), tan = new THREE.Vector3();
@@ -328,7 +328,7 @@ export class ArcadeWorld {
       const vw = this.el.clientWidth, vh = this.el.clientHeight;
       const narrow = vw < 760;
       if (iso) off.set(13, 13, 13); else off.set(5.5, 4.2, 8.5);
-      if (narrow) off.multiplyScalar(1.25);
+      if (narrow) off.multiplyScalar(1.7);
       zoomS += (opts.getZoom() - zoomS) * Math.min(1, dt * 6);
       off.multiplyScalar(1 / zoomS);
       const fov = iso ? 26 : 40;
@@ -348,9 +348,16 @@ export class ArcadeWorld {
       const charX = ((ndcX + 1) / 2) * vw;
       const wantX = ArcadeWorld.screenSlot(cur, narrow) * vw;
       const targetOff = charX - wantX;
+      // Sur mobile : remonter le personnage dans la bande libre en haut (≈ 22 % de la hauteur).
+      let targetOffY = 0;
+      if (narrow) {
+        const ndcY = (heroHead.y * f) / Math.max(0.01, -heroHead.z);
+        targetOffY = ((1 - ndcY) / 2) * vh - 0.22 * vh;
+      }
       viewOff = first2 ? targetOff : viewOff + (targetOff - viewOff) * Math.min(1, dt * 8);
+      viewOffY = first2 ? targetOffY : viewOffY + (targetOffY - viewOffY) * Math.min(1, dt * 8);
       first2 = false;
-      camera.setViewOffset(vw, vh, Math.round(viewOff), 0, vw, vh);
+      camera.setViewOffset(vw, vh, Math.round(viewOff), Math.round(viewOffY), vw, vh);
       moon.position.set(pos.x + 8, 14, pos.z + 6);
       moon.target.position.copy(pos);
       renderer.render(scene, camera);
