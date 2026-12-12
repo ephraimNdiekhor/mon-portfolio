@@ -1,6 +1,7 @@
 import { levelNames } from '../content';
+import { Icon3D } from './Icon3D';
 
-interface Props { level: number; percent: number; }
+interface Props { level: number; percent: number; reducedMotion?: boolean; }
 
 function levelLabel(level: number) {
   if (level === 0) return 'P1';
@@ -8,10 +9,10 @@ function levelLabel(level: number) {
   return `LVL 0${Math.min(level, 4)}`;
 }
 
-export function Hud({ level, percent }: Props) {
+export function Hud({ level, percent, reducedMotion }: Props) {
   return (
     <header className="hud">
-      <a href="#lvl-0" className="hud-logo">EPHRAIM<span>.EXE</span></a>
+      <a href="#lvl-0" className="hud-logo"><Icon3D reducedMotion={reducedMotion} /><b>EPHRAIM<span>.EXE</span></b></a>
       <div className="hud-center">
         <span className="hud-lvl">{levelLabel(level)}</span>
         <div className="xp" role="progressbar" aria-label="Progression" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>

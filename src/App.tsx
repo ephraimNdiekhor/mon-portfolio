@@ -26,7 +26,7 @@ export default function App() {
     <>
       <Scene zoomRef={zoom.zoomRef} cameraMode={cameraMode} reducedMotion={reducedMotion} onProgress={onProgress} />
       {crt && <CrtOverlay />}
-      <Hud level={hud.level} percent={hud.percent} />
+      <Hud level={hud.level} percent={hud.percent} reducedMotion={reducedMotion} />
       <DotNav level={hud.level} />
       <ZoomControl pct={zoom.pct} onIn={zoom.zoomIn} onOut={zoom.zoomOut} onReset={zoom.reset} />
       <main>

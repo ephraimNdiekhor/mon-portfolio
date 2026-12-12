@@ -40,8 +40,11 @@ main { position: relative; z-index: 3; }
 .hud { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center;
   justify-content: space-between; gap: 20px; padding: 18px max(20px, 4vw);
   background: linear-gradient(var(--bg), rgba(7,6,13,0)); }
-.hud-logo { font: 11px var(--pixel); color: var(--title); letter-spacing: 1px; }
-.hud-logo span { color: var(--accent); }
+.hud-logo { font: 11px var(--pixel); color: var(--title); letter-spacing: 1px; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.icon3d { display: inline-block; flex-shrink: 0; }
+.icon3d canvas { display: block; }
+.hud-logo b { font-weight: inherit; }
+.hud-logo b span { color: var(--accent); }
 .hud-center { display: flex; align-items: center; gap: 14px; flex: 1; max-width: 420px; }
 .hud-lvl { font: 9px var(--pixel); color: var(--accent-light); white-space: nowrap; }
 .hud-name { font: 9px var(--pixel); color: var(--title); white-space: nowrap; }
