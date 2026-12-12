@@ -59,13 +59,24 @@ export class ArcadeWorld {
     this.start();
   }
 
-  private lastOff: number | null = null;
+  /**
+   * Position horizontale voulue du personnage (fraction de largeur) selon la progression.
+   * Niveau 0 : texte à gauche → perso à droite. Impairs : carte à droite → perso à gauche.
+   * Pairs : carte à gauche → perso à droite. Interpolé en douceur entre deux niveaux.
+   */
+  static screenSlot(cur: number, narrow: boolean): number {
+    if (narrow) return 0.5;
+    const slot = (i: number) => (i === 0 ? 0.72 : i % 2 ? 0.24 : 0.76);
+    const a = Math.max(0, Math.floor(cur)), t = cur - a;
+    const e = t * t * (3 - 2 * t);
+    return slot(a) + (slot(a + 1) - slot(a)) * e;
+  }
+
   private onResize = () => {
     const w = this.el.clientWidth, h = this.el.clientHeight;
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.lastOff = null;
   };
 
   dispose() {
@@ -223,7 +234,8 @@ export class ArcadeWorld {
     // --- Boucle
     let cur = opts.getTarget(), v = 0, phase = 0, yaw = 0.5, yawV = 0, last = performance.now(), first = true;
     let celebT = 9, celebLvl = Math.round(cur), blinkT = 2, zoomS = 1;
-    let lastLvl = -1, lastPct = -1, lastFov = 0;
+    let lastLvl = -1, lastPct = -1, viewOff = 0, first2 = true;
+    const heroHead = new THREE.Vector3();
     const camPos = new THREE.Vector3(), look = new THREE.Vector3(), off = new THREE.Vector3();
     const desired = new THREE.Vector3(), lk = new THREE.Vector3(), pos = new THREE.Vector3(), tan = new THREE.Vector3();
     const reduced = opts.reducedMotion;
@@ -327,14 +339,18 @@ export class ArcadeWorld {
       look.lerp(lk, Math.min(1, dt * 3.2));
       camera.position.copy(camPos);
       camera.lookAt(look.x, look.y + 1, look.z);
-      const sd = narrow ? 0 : Math.round(Math.min(1, Math.max(0, 1 - cur)) * -0.12 * vw);
-      if (sd !== this.lastOff || fov !== lastFov) {
-        camera.fov = fov;
-        lastFov = fov;
-        this.lastOff = sd;
-        if (sd) camera.setViewOffset(vw, vh, sd, 0, vw, vh);
-        else { camera.clearViewOffset(); camera.updateProjectionMatrix(); }
-      }
+      // Cadrage : placer le personnage dans la moitié d'écran libre (opposée à la carte).
+      camera.fov = fov;
+      camera.updateMatrixWorld();
+      heroHead.set(pos.x, pos.y + 1, pos.z).applyMatrix4(camera.matrixWorldInverse);
+      const f = 1 / Math.tan((fov * Math.PI) / 360);
+      const ndcX = (heroHead.x * f) / camera.aspect / Math.max(0.01, -heroHead.z);
+      const charX = ((ndcX + 1) / 2) * vw;
+      const wantX = ArcadeWorld.screenSlot(cur, narrow) * vw;
+      const targetOff = charX - wantX;
+      viewOff = first2 ? targetOff : viewOff + (targetOff - viewOff) * Math.min(1, dt * 8);
+      first2 = false;
+      camera.setViewOffset(vw, vh, Math.round(viewOff), 0, vw, vh);
       moon.position.set(pos.x + 8, 14, pos.z + 6);
       moon.target.position.copy(pos);
       renderer.render(scene, camera);

@@ -11,6 +11,7 @@ export function Hero() {
         <p className="hero-text">{profile.summary}</p>
         <div className="ctas">
           <a href="#lvl-1" className="btn-primary" onClick={(e) => { e.preventDefault(); goToLevel(1); }}>▶ PRESS START</a>
+          <a href={profile.cv} className="btn-ghost" download="CV-Ephraim-Borseta.pdf">CV PDF ↓</a>
           <a href={profile.github} className="btn-ghost" target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
         <span className="scroll-hint">SCROLL ↓ POUR AVANCER</span>

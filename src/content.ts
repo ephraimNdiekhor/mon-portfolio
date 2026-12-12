@@ -1,3 +1,5 @@
+import photo from './assets/ephraim.jpeg';
+
 /**
  * Tout le contenu du portfolio (repris mot pour mot du CV).
  * Modifier ce fichier suffit pour mettre à jour le site.
@@ -30,7 +32,7 @@ export const profile = {
     "Étudiant en Master 2 Génie logiciel, développeur back-end Java (Spring Boot, Jakarta EE). J'ai mené des projets académiques, personnels et en équipe : API REST, intégration d'IA, sécurité, Docker et intégration continue.",
   github: 'https://github.com/epraimNdiekhorISI',
   email: 'borsetaephraim@gmail.com',
-  photo: './ephraim.jpeg',
+  photo,
   cv: './CV-Ephraim-Borseta.pdf',
 };
 

@@ -7,7 +7,7 @@ export function Contact() {
       <div className="card contact">
         <span className="tag">{contact.tag}</span>
         <div className="contact-head">
-          <img src={profile.photo} alt="Ephraim Borseta" width={76} height={76} loading="lazy" />
+          <img src={profile.photo} alt="Ephraim Borseta" width={76} height={76} />
           <div>
             <h2>{contact.title}</h2>
             <span>{contact.pitch}</span>
@@ -20,7 +20,10 @@ export function Contact() {
             </a>
           ))}
         </div>
-        <a href={`mailto:${profile.email}`} className="btn-primary">{contact.cta}</a>
+        <div className="ctas">
+          <a href={`mailto:${profile.email}`} className="btn-primary">{contact.cta}</a>
+          <a href={profile.cv} className="btn-ghost" download="CV-Ephraim-Borseta.pdf">CV PDF ↓</a>
+        </div>
         <span className="langs">{contact.languages}</span>
       </div>
     </Level>
